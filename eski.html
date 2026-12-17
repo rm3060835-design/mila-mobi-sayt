@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mila_mobi — Bepul AI video promptlar</title>
+  <meta name="claude:search" content="Mila_mobi bir sahifali sayti: bepul AI video promptlar to'plami o'zbek tilida. Uchta kartochkada tayyor video prompt va Nusxa olish tugmasi bor. Zaytun rangli, telefonga moslangan landing sahifa.">
+
+  <meta name="description" content="Mila_mobi: bepul AI video promptlar. Nusxa oling va o'z videongizni yarating.">
+  <style>
+    :root {
+      --zaytun: #6b7a3a;
+      --zaytun-toq: #4a5527;
+      --zaytun-och: #e9edd9;
+      --fon: #f6f7ef;
+      --matn: #2a2f1a;
+      --oq: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--fon);
+      color: var(--matn);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--zaytun-toq), var(--zaytun));
+      color: var(--oq);
+      text-align: center;
+      padding: 56px 20px 64px;
+      border-radius: 0 0 28px 28px;
+    }
+    header h1 {
+      font-size: clamp(2.2rem, 8vw, 3.4rem);
+      letter-spacing: 0.5px;
+    }
+    header p {
+      margin-top: 10px;
+      font-size: clamp(1.05rem, 4.5vw, 1.35rem);
+      opacity: 0.92;
+    }
+    main {
+      max-width: 1100px;
+      margin: -28px auto 40px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .kartochka {
+      background: var(--oq);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 6px 20px rgba(74, 85, 39, 0.12);
+      border-top: 5px solid var(--zaytun);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .kartochka h2 {
+      font-size: 1.2rem;
+      color: var(--zaytun-toq);
+    }
+    .prompt {
+      background: var(--zaytun-och);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.95rem;
+      flex: 1;
+    }
+    button {
+      background: var(--zaytun);
+      color: var(--oq);
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      width: 100%;
+    }
+    button:hover { background: var(--zaytun-toq); }
+    button.nusxalandi { background: var(--zaytun-toq); }
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      color: var(--zaytun-toq);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mila_mobi</h1>
+    <p>Bepul AI video promptlar</p>
+  </header>
+
+  <main>
+    <article class="kartochka">
+      <h2>🌅 Tonggi shahar</h2>
+      <p class="prompt">Erta tong, quyosh chiqayotgan payt. Kamera Toshkent ko'chalari ustidan sekin uchib o'tadi, binolar oltin rangli nurda yarqiraydi, ko'chalarda odamlar endi paydo bo'lmoqda. Iliq ranglar, kinematografik uslub, vertikal 9:16 format.</p>
+      <button type="button">Nusxa olish</button>
+    </article>
+
+    <article class="kartochka">
+      <h2>☕ Kofe tayyorlash</h2>
+      <p class="prompt">Yaqin plan: qo'llar oq chashkaga issiq kofe quymoqda, bug' sekin ko'tariladi. Fonda yumshoq deraza yorug'ligi, xira fon, iliq va qulay kayfiyat. Sekin harakat, real video uslubi, vertikal 9:16 format.</p>
+      <button type="button">Nusxa olish</button>
+    </article>
+
+    <article class="kartochka">
+      <h2>🌿 Tog'dagi sayohat</h2>
+      <p class="prompt">Yosh sayohatchi yashil tog' cho'qqisida turibdi, shamol sochlarini tebratadi. Kamera uning orqasidan sekin aylanib, pastdagi vodiy va bulutlarni ko'rsatadi. Tabiiy ranglar, keng kadr, kinematografik kayfiyat, vertikal 9:16 format.</p>
+      <button type="button">Nusxa olish</button>
+    </article>
+  </main>
+
+  <footer>© Mila_mobi</footer>
+
+  <script>
+    function nusxaOl(matn) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(matn);
+      }
+      // Eski brauzerlar uchun zaxira usul
+      return new Promise(function (resolve, reject) {
+        var t = document.createElement("textarea");
+        t.value = matn;
+        t.style.position = "fixed";
+        t.style.opacity = "0";
+        document.body.appendChild(t);
+        t.select();
+        try { document.execCommand("copy") ? resolve() : reject(); }
+        catch (e) { reject(e); }
+        document.body.removeChild(t);
+      });
+    }
+
+    document.querySelectorAll(".kartochka button").forEach(function (tugma) {
+      tugma.addEventListener("click", function () {
+        var matn = tugma.parentElement.querySelector(".prompt").innerText.trim();
+        nusxaOl(matn).then(function () {
+          tugma.textContent = "Nusxalandi ✓";
+          tugma.classList.add("nusxalandi");
+          setTimeout(function () {
+            tugma.textContent = "Nusxa olish";
+            tugma.classList.remove("nusxalandi");
+          }, 2000);
+        }).catch(function () {
+          tugma.textContent = "Xatolik, qayta urining";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
